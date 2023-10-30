@@ -1,4 +1,15 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
+const nextConfig = {
+    webpack: (config) => {
+        config.module.rules.push({
+          test: /\.gltf$/,
+          use: [
+            'gltf-webpack-loader',
+          ],
+        });
+    
+        return config;
+      },
+}
 
 module.exports = nextConfig

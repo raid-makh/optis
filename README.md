@@ -301,6 +301,6 @@ Users are encouraged to visit the Gamified Task Manager website regularly to man
 
 Home page -> Sign In / Sign Up -> Dashboard -> Profile
                                             -> Challenges -> Rank
-                                                            -> Guild
+                                                          -> Guild
                                             -> Store
                                             -> Invertory

@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap');
+section {
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100%;
+    min-width: 100%;
+}
+
+.heroImage {
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+    transform: translateX(250px);
+}
+
+
+.button {
+    font-size: medium;
+}
+
+.Sequence {
+    width: 300px;
+    height: 200px;
+    transform: translateY(-10px) translateX(-50px);
+}
+
+@media (max-width: 768px) {
+    .heroText {
+      transform: translateY(-30px) translateX(-90px) scale(0.7);
+      top: 15%;
+    }
+
+    .heroImage{
+        transform: translateX(150px);
+        height: auto;
+        width: 600px;
+    }
+}
+
+.bg-video {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: -10;
+}
+
+.video-js .vjs-control-bar .vjs-time-control .vjs-current-time-display,
+.video-js .vjs-control-bar .vjs-time-control .vjs-duration-display,
+.video-js .vjs-control-bar .vjs-time-control .vjs-remaining-time-display {
+  display: none;
+}
+.Bubble {
+    transform: scale(1.2);
+    z-index: -1;
+}
+
+.Fence {
+    transform: scale(1.5);
+}

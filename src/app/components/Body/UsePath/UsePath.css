@@ -1,0 +1,83 @@
+
+/* ====================================================== */
+/*                       Appearance                       */
+/* ====================================================== */
+/* The visible scrollbox with visible content */
+#visible-scrollbox {
+    position: relative;
+    width: 700px;
+    height: 380px;
+    overflow: hidden;
+}
+
+/* Positioned over to the left to move everything over a bit */
+#content {
+    position: relative;
+    left: -170px;
+    width: 815px;
+}
+
+/* ====================================================== */
+/* This is the "circle" that affects the text wrapping. */
+/* It needs dimensions, but no visible appearance.  The  */
+/* "shape-outside: circle()" attribute is what makes the */
+/* text wrap around it properly. */
+/* ====================================================== */
+#scroll-circle {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    float: left;
+    shape-outside: circle();
+    margin: 20px;
+    /* border-radius: 50%; */
+    /* background: rgba(255, 0, 0, 0.5); */
+}
+/* ====================================================== */
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+
+/* ====================================================== */
+/*                        Control                         */
+/* ====================================================== */
+/* A direct copy of the visible textbox.  No background  */
+/* color is utilized to make it invisible (but we don't */
+/* use the "visibility" attribute because we still need */
+/* to see and use the scrollbar). */
+#control-scrollbox {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    /* background: rgba(255, 0, 0, .5); */
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    pointer-events: scroll;
+}
+
+/* This controls the length of the control scrollbox. */
+/* Set this to an appopriate length for your content. */
+#scroll-length {
+    height: 1600px;
+}
+/* ====================================================== */
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+
+
+/* The following circles are for visual flair only */
+
+#top-circle {
+    position: absolute;
+    top: 50px;
+    left: -100px;
+    width: 260px;
+    height: 260px;
+}
+
+p {
+    font-family: 'Poppins';
+    font-weight: 400;
+    font-size: large;
+}

@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+
+
+h1 {
+  font-family: 'Poppins';
+  font-weight: bold;
+  color: black;
+  letter-spacing: 2px;
+}
+
+p {
+  font-family: 'Archivo';
+  font-weight: bold;
+}
+@media screen and (min-width: 800px) {
+    .threedContainer canvas {
+      transform: scale(1.4);
+    }
+  }
+  
