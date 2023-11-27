@@ -1,0 +1,124 @@
+{
+    "asset" : {
+        "generator" : "Khronos glTF Blender I/O v3.3.32",
+        "version" : "2.0"
+    },
+    "extensionsUsed" : [
+        "KHR_draco_mesh_compression"
+    ],
+    "extensionsRequired" : [
+        "KHR_draco_mesh_compression"
+    ],
+    "scene" : 0,
+    "scenes" : [
+        {
+            "name" : "Scene",
+            "nodes" : [
+                0
+            ]
+        }
+    ],
+    "nodes" : [
+        {
+            "mesh" : 0,
+            "name" : "Plane.005",
+            "rotation" : [
+                0.7071068286895752,
+                0,
+                0,
+                0.7071068286895752
+            ],
+            "scale" : [
+                3.3867766857147217,
+                3.380270004272461,
+                2.397104024887085
+            ],
+            "translation" : [
+                0,
+                0.20000000298023224,
+                2.2300000190734863
+            ]
+        }
+    ],
+    "materials" : [
+        {
+            "doubleSided" : true,
+            "name" : "Material.001",
+            "pbrMetallicRoughness" : {
+                "baseColorFactor" : [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "metallicFactor" : 0,
+                "roughnessFactor" : 0.5
+            }
+        }
+    ],
+    "meshes" : [
+        {
+            "name" : "Plane.006",
+            "primitives" : [
+                {
+                    "attributes" : {
+                        "POSITION" : 0,
+                        "NORMAL" : 1
+                    },
+                    "extensions" : {
+                        "KHR_draco_mesh_compression" : {
+                            "bufferView" : 0,
+                            "attributes" : {
+                                "POSITION" : 0,
+                                "NORMAL" : 1
+                            }
+                        }
+                    },
+                    "indices" : 2,
+                    "material" : 0,
+                    "mode" : 4
+                }
+            ]
+        }
+    ],
+    "accessors" : [
+        {
+            "componentType" : 5126,
+            "count" : 226,
+            "max" : [
+                0.28603219985961914,
+                0.010047520510852337,
+                0.07777677476406097
+            ],
+            "min" : [
+                -0.34806588292121887,
+                -0.01015478279441595,
+                -0.2850695252418518
+            ],
+            "type" : "VEC3"
+        },
+        {
+            "componentType" : 5126,
+            "count" : 226,
+            "type" : "VEC3"
+        },
+        {
+            "componentType" : 5123,
+            "count" : 1320,
+            "type" : "SCALAR"
+        }
+    ],
+    "bufferViews" : [
+        {
+            "buffer" : 0,
+            "byteLength" : 1745,
+            "byteOffset" : 0
+        }
+    ],
+    "buffers" : [
+        {
+            "byteLength" : 1748,
+            "uri" : "data:application/octet-stream;base64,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"
+        }
+    ]
+}

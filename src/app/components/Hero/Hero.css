@@ -3,8 +3,8 @@ section {
     position: relative;
     background-repeat: no-repeat;
     background-size: cover;
-    min-height: 100%;
     min-width: 100%;
+    min-height: fit-content;
 }
 
 .heroImage {

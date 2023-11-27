@@ -1,0 +1,124 @@
+{
+    "asset" : {
+        "generator" : "Khronos glTF Blender I/O v3.3.32",
+        "version" : "2.0"
+    },
+    "extensionsUsed" : [
+        "KHR_draco_mesh_compression"
+    ],
+    "extensionsRequired" : [
+        "KHR_draco_mesh_compression"
+    ],
+    "scene" : 0,
+    "scenes" : [
+        {
+            "name" : "Scene",
+            "nodes" : [
+                0
+            ]
+        }
+    ],
+    "nodes" : [
+        {
+            "mesh" : 0,
+            "name" : "Plane.003",
+            "rotation" : [
+                0.7071068286895752,
+                0,
+                0,
+                0.7071068286895752
+            ],
+            "scale" : [
+                3.013096332550049,
+                1.9825654029846191,
+                2.953366279602051
+            ],
+            "translation" : [
+                0,
+                0.3301319479942322,
+                2.2300000190734863
+            ]
+        }
+    ],
+    "materials" : [
+        {
+            "doubleSided" : true,
+            "name" : "Material.001",
+            "pbrMetallicRoughness" : {
+                "baseColorFactor" : [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "metallicFactor" : 0,
+                "roughnessFactor" : 0.5
+            }
+        }
+    ],
+    "meshes" : [
+        {
+            "name" : "Plane.003",
+            "primitives" : [
+                {
+                    "attributes" : {
+                        "POSITION" : 0,
+                        "NORMAL" : 1
+                    },
+                    "extensions" : {
+                        "KHR_draco_mesh_compression" : {
+                            "bufferView" : 0,
+                            "attributes" : {
+                                "POSITION" : 0,
+                                "NORMAL" : 1
+                            }
+                        }
+                    },
+                    "indices" : 2,
+                    "material" : 0,
+                    "mode" : 4
+                }
+            ]
+        }
+    ],
+    "accessors" : [
+        {
+            "componentType" : 5126,
+            "count" : 103,
+            "max" : [
+                0.2524071931838989,
+                0.009996644221246243,
+                0.0762094184756279
+            ],
+            "min" : [
+                -0.2522014379501343,
+                -0.01002129539847374,
+                -0.05665552243590355
+            ],
+            "type" : "VEC3"
+        },
+        {
+            "componentType" : 5126,
+            "count" : 103,
+            "type" : "VEC3"
+        },
+        {
+            "componentType" : 5123,
+            "count" : 594,
+            "type" : "SCALAR"
+        }
+    ],
+    "bufferViews" : [
+        {
+            "buffer" : 0,
+            "byteLength" : 919,
+            "byteOffset" : 0
+        }
+    ],
+    "buffers" : [
+        {
+            "byteLength" : 920,
+            "uri" : "data:application/octet-stream;base64,RFJBQ08CAgEBAAAAZ8YBAcQBCwAy79f9W6Prun6NAgv6AGCpr6UpUFpaVVCKr2vXda/0r20J8D6lbZu2ChSlVdoqLQAAVQABASD/AkJkAv8AAAAAAAEACQMAAAIBAQkDAAEDAQEBAA8PoKCgoN0BfQKZBW0MtQgxHUEBIciJ4wvXR5rMcMP8Kbk9uZQkZFqrrFsu62sYkskxEL6GhA/gTlB4iXHazxQ4GOAwAvCvFYem/zd3E2XpkjVAwy1z4KALgGWDQQXQ+FoWgLdyMg7ssUwyQN9rAVH3SOACcLoQbwP4Q5w2AJwXpxoBOgYQPQBdwTpGAO2A/gfgLFYaASjkoTlARmJEgd4491MgxgwkBo/dJz3zmrfaAfDFAv8CcNqtFwGA6uGHAA7w+PMJAPDzDIApvUEgsBUMALDhwADMmRkYABmZZQfMNqUS2FrGRByokJXv6HaQBtAU6IQ6SkCriCYAdI05q0CnTc8GCCq+BS0tMKn+kvacgmWUgoI6wRsC3VgFgWmDAljMHg/P/0eXMjMa9SSpDkcAeDd8CCgVkQjiHCcECHFrwgBEUM0O4NXrSgGdJ1QBmm4PA6YvgsLgmaDRH6dEABDf6FIBNHT+SQCmfFY1ADV/9wQAsU+DG8Dnv9EJYOArsQJw2f24A1Dkej0BOG4cfwDos6sPAKT35XuAsPr4BsAEpf4UwAD2f0ExAOCWBLCg0D+oYxQailQNAKDSco8CKlC7HwCYYL4rAJ+x2AmAmcniEAAkJe4FYLvGtAGgcUsYAbjECWwALGP8JADqVNCpieLatkW9hYKEBAAAAAD/PwAAjCCBvlwwJLyfD2i9CC4BPw4AAwEACwugHQOgHQMDfQI5BtUvFL9W6DTD4cODtouIm+HtRJuiifKL6iNWWgE1RfbwZ6Aetr6CE7d/Vbs+InAN3QT4LrMIg+tPowDrD3B/APgb0H4A7h+Avf3M/x47SiYvxGv+b2A/+UNhPgP9FOhPgf8A1GDn35Xy4gywPvke0L8++O4MhI/B5mdonAf4fWjA0AfrY68/h/SKm2pubJm6BUzADdz+FWxduzwX5NooeA3x5wOoz0QGxf+sQRDdZyciq/00fLiK//0EsC/A9vT7Tjvwzyp+/RsY39+A/xHIf0H/DMxPwZEv/1RRbfXvxezvXAXx17qx+gPA9OvPPgPuG3A/AO4jUP4A2xuQvfsMa1ON9IEoDf8DAAD/AQAACgA="
+        }
+    ]
+}

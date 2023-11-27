@@ -11,7 +11,7 @@ export default function Home() {
 
 
   return (
-    <section className="relative overflow-hidden Head bg-[url('/HERObg.png')]">
+    <section className="relative overflow-hidden h-[100vh] Head bg-[url('/HERObg.png')]">
       {/*<BgVideo videoUrl={'./HeroBG.mp4'}/>*/}
       {/*<Image src={'/HERObg.png'} alt="herobg" className="absolute top-0 left-0 w-full h-full -z-1" width={1000} height={1000} unoptimized/>*/}
       <Image src={'/hero2.png'} alt='hero' className="heroImage" width={1000} height={1000} />

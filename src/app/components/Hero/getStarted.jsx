@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect} from 'react';
 
 const ImageSequenceAnimation = () => {
   const imageRef = useRef(null);
@@ -12,12 +12,15 @@ const ImageSequenceAnimation = () => {
 
   const imageCache = {};
 
+    for (let i = 1; i <= totalFrames; i++) {
+      const img = new Image();
+      img.src = `./Sequence/${String(i).padStart(4, '0')}.png`;
+      imageCache[i] = img;
+    }
+  
 
-  for (let i = 1; i <= totalFrames; i++) {
-    const img = new Image();
-    img.src = `./Sequence/${String(i).padStart(4, '0')}.png`;
-    imageCache[i] = img;
-  }
+
+
 
   const playForward = () => {
 
@@ -54,6 +57,9 @@ const ImageSequenceAnimation = () => {
     cancelAnimationFrame(animationFrameId);
     cancelAnimationFrame(reverseFrameId);
   };
+
+
+  
 
   return (
     <div

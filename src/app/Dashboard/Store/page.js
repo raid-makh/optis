@@ -1,11 +1,12 @@
 import Image from "next/image"
 import SearchBar from "@/app/components/searchBar"
 import Product from "@/app/components/Store/Product"
+import BtmNav from "@/app/components/BtmNav"
 
 export default function Home() {
     return (
         <>
-            <section className="w-full h-[80%] bg-[url('/storebg.png')] bg-cover bg-center flex items-center justify-center">
+            <section className="w-full h-[80vh] bg-[url('/storebg.png')] bg-cover bg-center flex items-center justify-center">
                 <div className="flex items-center justify-center flex-col md:scale-[1.25] lg:[1.4]">
                     <h1 className="text-[50px] text-bold text-black text-stroke ">Store</h1>
                     <SearchBar />
@@ -27,7 +28,7 @@ export default function Home() {
                     <Product />
                 </div>
             </section>
-
+            <BtmNav />
         </>
 
     )

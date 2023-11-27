@@ -33,7 +33,8 @@ export default function LevelPanel({ maxValue, value }) {
             style={{
               fontFamily: `"Poppins", sans-serif`,
               fontSize: `2em`,
-              fontWeight: `regular`
+              fontWeight: `regular`,
+              pointer: 'nones'
             }}
           >
             {'Lvl.' + value}

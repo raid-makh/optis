@@ -1,26 +1,28 @@
 'use client'
 
 import { Canvas } from '@react-three/fiber';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
-import { OrbitControls, PerspectiveCamera, PresentationControls, useGLTF } from "@react-three/drei";
 import { useEffect, useState, useRef } from 'react';
+import { useGLTF, OrbitControls, PerspectiveCamera } from '@react-three/drei';
 
-export default function R3fViewer({filePath}) {
+
+
+export default function R3fViewer({ filePath }) {
   const containerRef = useRef();
   const sceneRef = useRef();
+
 
   function GLTFViewer() {
     //const [gltf, setGltf] = useState(null);
 
-     /* const loader = new GLTFLoader();
-      loader.load(filePath, (gltf) => {
-        setGltf(gltf);
+    /* const loader = new GLTFLoader();
+     loader.load(filePath, (gltf) => {
+       setGltf(gltf);
 
-        if (sceneRef.current) {
-          sceneRef.current.rotation.z = Math.PI / 3;
-        }
-      });*/
-      const gltf = useGLTF(filePath)
+       if (sceneRef.current) {
+         sceneRef.current.rotation.z = Math.PI / 3;
+       }
+     });*/
+    const gltf = useGLTF(filePath.toString())
 
 
     return gltf && <primitive object={gltf.scene} ref={sceneRef} />;
@@ -43,10 +45,12 @@ export default function R3fViewer({filePath}) {
     };
   }, []);
 
+
   return (
     <div
       ref={containerRef}
       className="absolute threedContainer w-full h-full"
+      id='container'
       style={{ width: '100%', height: '100%' }}
     >
       <Canvas className="w-full h-full bg-white">

@@ -48,7 +48,7 @@ export default function UsePath() {
 
 
   return (
-    <section className="relative h-fit flex items-center justify-center">
+    <section className="relative h-fit p-10 flex items-center justify-center">
       <div className="relative w-fit h-fit scale-[0.35] sm:scale-[0.5] md:scale-[0.8] lg:scale-[1.1]">
         <div id="visible-scrollbox">
           <div id="visible-scrollbox-cirle"></div>
