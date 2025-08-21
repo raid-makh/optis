@@ -1,0 +1,40 @@
+.prod div, .prod span, .prod .prodImg {
+    transition-duration: 0.5s;
+}
+
+.prod:hover .priceBar {
+    top: 85%;
+    opacity: 1;
+    transition-duration: 0.5s;
+}
+
+.prod:hover>div {
+    opacity: 1;
+}
+
+.prod:hover .title {
+    top: 30px;
+    right: 50%;
+    transform: translateX(50%);
+    background: transparent;
+
+}
+
+.prod:hover .title span {
+    font-size: 17px;
+    color: rgb(82, 224, 19);
+    font-weight: normal;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.prod:hover .degree {
+    bottom: 0px;
+}
+
+.prod:hover .prodImg {
+    top: 80px;
+    left: 50%;
+    transform: translate(-50%,-15%) scale(0.5);
+    
+}
