@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-
+/*
 
 h1 {
   font-family: 'Poppins';
@@ -19,7 +19,7 @@ p {
     }
   }
   
-
+*/
 
 .disappear {
   opacity: 0.8;
@@ -29,4 +29,37 @@ p {
 .disappearSec:hover .disappear {
   opacity: 0;
   z-index: -10;
+}
+
+
+.display-card:hover >div {
+  opacity: 1;
+}
+
+.display-card:hover .cardTitle {
+  letter-spacing: 2.5px;
+  top: 75%;
+}
+
+.display-card:hover .LeftRobot {
+  top: calc(40% - 20px);
+  left: -35%;
+  transform: rotate(-15deg);
+}
+.display-card:hover .RightRobot {
+  top: calc(40% - 20px);
+  right: -25%;
+  transform: rotate(15deg);
+}
+.display-card:hover .CenterRobot {
+  top: -5px;
+  scale: 1.1;
+}
+
+.raisable :hover {
+  transform: scale(1.2);
+}
+
+.raisable {
+  transition-duration: 300ms;
 }

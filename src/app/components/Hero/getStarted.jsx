@@ -6,10 +6,10 @@ const ImageSequenceAnimation = () => {
   const frameRate = 24;
   const frameDuration = 1000 / frameRate;
 
+
   let currentFrame = 1;
   let animationFrameId = null;
   let reverseFrameId = null;
-
   const imageCache = {};
 
     for (let i = 1; i <= totalFrames; i++) {

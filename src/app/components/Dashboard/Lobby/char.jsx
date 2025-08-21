@@ -14,7 +14,7 @@ export default function Char({ filePath, hp }) {
     const tired = useGLTF('tiredeyes1.gltf')
     const dead = useGLTF('deadeyes.gltf')
     const front = useGLTF('mustach.gltf')
-    const up = useGLTF('backpack.gltf')
+    const up = useGLTF('hat.gltf')
 
 
     character.scene.children[3].material.emissiveIntensity = 0.9
@@ -114,7 +114,7 @@ export default function Char({ filePath, hp }) {
                 {dead && <primitive object={dead.scene} />}
                 {closed && <primitive object={closed.scene} />}
                 {front && <primitive object={front.scene} />}
-                {/*up && <primitive object={up.scene} />*/}
+                {up && <primitive object={up.scene} />}
             </PresentationControls>
             <PerspectiveCamera makeDefault fov={10} position={[0, 0, 35]} />
             <ambientLight intensity={1} />

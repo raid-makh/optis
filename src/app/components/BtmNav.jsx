@@ -1,21 +1,29 @@
 'use client'
 
-import { React, useEffect, useRef } from 'react'
+import {useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import AiChat from './tools/AiChat'
+import Timer from './tools/Timer'
+import AudioPlayer from './tools/AudioPlayer'
 import './BtmNav.css'
+import getCookie from '../utils/getCookie'
 
 export default function BtmNav() {
     const nav = useRef()
     const bg = useRef()
     const svg = useRef()
+    const doc = useRef()
 
-    let currentHoverable
+
+    const [id, setId] = useState('');
 
     useEffect(() => {
+        doc.current = document
         nav.current = document.querySelector('.nav')
         bg.current = document.querySelector('.navbg')
         svg.current = document.querySelector('.plate')
-
+        setId(getCookie('userId'))
     }, [])
 
     function activate() {
@@ -26,39 +34,102 @@ export default function BtmNav() {
 
     }
 
-    function hover(e) {
-        console.log(e.target.classList[0]);
-        currentHoverable = e.target.classList[0]
 
-    }
+    //-------------------------------------------
+
+    const [content, setContent] = useState('');
+    const [selectedComponent, setSelectedComponent] = useState(null);
 
 
-   /* let string = ''
-    for (let index = 1; index <= 6; index++) {
+    const handleIconHover = useCallback((iconType) => {
+        switch (iconType) {
+        case 'home':
+          setContent('Home');
+          break;
+        case 'store':
+          setContent('Store');
+          break;
+        case 'guild':
+          setContent('Guild');
+          break;
+        case 'timer':
+          setContent('Timer');
+          break;
+        case 'chat':
+          setContent('AI-Chat');
+          break;
+        case 'music':
+          setContent('Music');
+          break;
+        default:
+          setContent('');
+          break;
+      }
+    }, []);
+    const handleIconLeave = useCallback(() => {
+        setContent('');
+      }, []);
 
-        let angle = (Math.PI / 5) * (index - 1)
-        let left = 100 * Math.cos(angle)
-        let top = -1 * 100 * Math.sin(angle)
-        string = string + `
-        .nav :nth-child(`+ index + `) {
-            transition-delay: `+ index % 3 * 0.1 + `s;
-            transition-duration: 0.5s;
-          }
-        `
-    }
 
-    console.log(string);
-*/
+      const handleIconClick = useCallback((iconType) => {
+        // Set the component to be displayed based on the iconType
+        switch (iconType) {
+          case 'chat':
+            setSelectedComponent(<AiChat />);
+            break;
+          case 'timer':
+            setSelectedComponent(<Timer />);
+            break;
+          case 'music':
+            setSelectedComponent(<AudioPlayer />);
+            break;
+          default:
+            setSelectedComponent(null);
+            break;
+        }
+      }, []);
+    
+      const handleClearComponent = useCallback(() => {
+        setSelectedComponent(null);
+      }, []);
+    
+
+
     return (
         <div className='fixed bottom-0 w-[100vw] h-[80px] z-[10] scale-[1.2] origin-bottom navbg'>
+            {content && <div className='absolute top-1/2 -translate-x-1/2 left-1/2 text-balck font-bold text-[10vw] scale-x-[1.2] text-center font-poppins'>{content}</div>}
+            {   selectedComponent &&
+                <div className='absolute z-[99999] w-full h-full top-0 left-0 bg-black/40'>
+                    <button onClick={handleClearComponent} className='absolute top-[23%] -translate-x-1/2 left-[20%] text-lg w-10 h-6 text-white'>Close</button>
+                    {selectedComponent}
+                </div>
+            }
+
+
             <div className='absolute bottom-0 left-1/2 -translate-x-1/2 bg-customGreen rounded-full h-[50px] w-[50px] mb-4 filter-gooey cursor-pointer'>
                 <div className='nav text-customGreen text-center font-poppins'>
-                    <div className="absolute  left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]">Hello</div>
-                    <div className="absolute  left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]">Hello</div>
-                    <div className="absolute  left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]">Hello</div>
-                    <div className="Home hoverable absolute left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]" onMouseEnter={hover}><Link className='Home' href={'/Dashboard'} prefetch={false}>Home</Link></div>
-                    <div className="Store hoverable absolute left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]" onMouseEnter={hover}><Link className='Store' href={'/Dashboard/Store'} prefetch={false}>Store</Link></div>
-                    <div className="Challs hoverable absolute left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]" onMouseEnter={hover}><Link className='Challs' href={'/Dashboard/Challenges'} prefetch={false}>Challs</Link></div>
+                    <div className="absolute hoverable left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]" onMouseEnter={() => handleIconHover('chat')} onMouseLeave={() => handleIconLeave()} onClick={() => handleIconClick('chat')}>
+                        <Image src={'/wand.png'} height={32} width={32} alt='' />
+                    </div>
+                    <div className="absolute hoverable left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]"  onMouseEnter={() => handleIconHover('timer')} onMouseLeave={() => handleIconLeave()} onClick={() => handleIconClick('timer')}>
+                        <Image src={'/timer.png'} height={32} width={32} alt='' />
+                    </div>
+                    <div className="absolute hoverable left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]"  onMouseEnter={() => handleIconHover('music')} onMouseLeave={() => handleIconLeave()} onClick={() => handleIconClick('music')}>
+                        <Image src={'/music.png'} height={25} width={25} alt='' />
+                    </div>
+                    <div className="Home hoverable absolute left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]"  onMouseEnter={() => handleIconHover('home')} onMouseLeave={() => handleIconLeave()}>
+                        <Link className='Home' href={'/' + id} prefetch={false}>
+                        <Image src={'/home.png'} height={25} width={25} alt='' />
+                    </Link>
+                    </div>
+                    <div className="Store hoverable absolute left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]"  onMouseEnter={() => handleIconHover('store')} onMouseLeave={() => handleIconLeave()}>
+                        <Link className='Store' href={'/'+ id +'/Store'} prefetch={false}>
+                        <Image src={'/cart.png'} height={25} width={25} alt='' />
+                    </Link></div>
+                    <div className="Challs hoverable absolute left-[0%] bg-customGreen h-11 w-11 rounded-full flex items-center justify-center hover:scale-[1.2]"  onMouseEnter={() => handleIconHover('guild')} onMouseLeave={() => handleIconLeave()}>
+                        <Link className='Challs' href={'/' + id +'/Guild'} prefetch={false}>
+                        <Image src={'/swords.png'} height={25} width={25} alt='' />
+                    </Link></div>
                 </div>
             </div>
             <svg style={{ display: 'none' }}>
@@ -79,7 +150,7 @@ export default function BtmNav() {
                     </filter>
                 </defs>
             </svg>
-            <div className="plate plate2 scale-75 absolute bottom-0 left-1/2 -translate-x-1/2 cursor-pointer" onClick={activate}>
+            <div className="plate plate2 scale-75 absolute bottom-0 left-1/2 -translate-x-1/2 cursor-pointer bg-customGreen rounded-full" onClick={activate}>
                 <svg className="burger" version="1.1" height="100" width="100" viewBox="0 0 100 100">
                     <path className="line line1" d="M 50,65 H 70 C 70,65 75,65.198488 75,70.762712 C 75,73.779026 74.368822,78.389831 66.525424,78.389831 C 22.092231,78.389831 -18.644068,-30.508475 -18.644068,-30.508475" />
                     <path className="line line2" d="M 50,35 H 70 C 70,35 81.355932,35.300135 81.355932,25.635593 C 81.355932,20.906215 78.841706,14.830508 72.881356,14.830508 C 35.648232,14.830508 -30.508475,84.322034 -30.508475,84.322034" />
@@ -92,9 +163,6 @@ export default function BtmNav() {
                     <path className="line" d="M 34,32 L 66,68" />
                     <path className="line" d="M 66,32 L 34,68" />
                 </svg>
-            </div>
-            <div className='absolute top-1/2 left-1/2'>
-                {currentHoverable}
             </div>
         </div>
     )

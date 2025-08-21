@@ -3,29 +3,28 @@
 import TaskCard from './TaskCard'
 import Aos from "aos";
 import 'aos/dist/aos.css';
-import { useEffect } from 'react';
-
+import { useEffect, useState } from 'react';
+import TaskForm from '../../Forms/TaskForm';
+import getCookie from '@/app/utils/getCookie';
 
 export default function Tasks({ tasks }) {
+    const [revealTaskForm, setRevealTaskForm] = useState(false)
 
     var complited = 0
-    console.log(tasks);
-    function Tasks() {
+    function CompTasks() {
         tasks.forEach(task => {
-            if (task.isDone) {
+            if (task[4] === true || task[4] == 1) {
                 complited++
             }
         });
     }
-    Tasks()
-    console.log(complited / tasks.length);
-    console.log(Tasks);
+    CompTasks()
 
     useEffect(() => {
-      Aos.init() 
+        Aos.init()
 
     }, [])
-    
+
 
 
     return (
@@ -41,20 +40,65 @@ export default function Tasks({ tasks }) {
                     }}></div>
                 </div>
             </div>
-            <div className="auto-grid p-4 text-poppins bg-slate-100">
+            <div className='w-full flex items-center justify-center flex-col'>
+                <h1 className='font-bold text-3xl text-customGreen cursor-pointer' onClick={() => setRevealTaskForm(true)}>Add Task</h1>
+                {revealTaskForm && <TaskForm onSubmit={
+                    (Data) => {
+                        setRevealTaskForm(false)
+
+                        fetch("http://localhost:80/API/storeImg.php", {
+                            method: "POST",
+                            body: Data.formdt
+                        }).then(function (response) {
+                            return response.json();
+                        }).then(function (data) {
+                            console.log(data);
+
+                            let imgPath = data["image_source"];
+
+
+
+
+                            let Task2 = {
+                                "User_ID": getCookie("userId"),
+                                "Title": Data.title,
+                                "Desc": Data.description,
+                                "Task_ID": Data.id,
+                                "imgPath": imgPath,
+                                "difficulty": Data.difficulty,
+                                "color": Data.color
+                            }
+
+
+                            fetch("http://localhost:80/API/addTask.php", {
+                                "method": "POST",
+                                "headers": {
+                                    "Content-Type": "application/json; charset=utf-8"
+                                },
+                                "body": JSON.stringify(Task2)
+                            }).then(function (response) {
+                                return response.json();
+                            }).then(function (data) {
+                                console.log(data);
+                            })
+                        })
+                    }
+                } />}
+            </div>
+            <div className="task-auto-grid p-4 text-poppins bg-slate-100">
                 {
                     tasks.map(task => {
-
                         return (
                             <TaskCard
                                 key=''
-                                title={task.title}
-                                texture={task.texture}
-                                description={task.description}
-                                img={task.img}
-                                difficulty={task.difficulty}
-                                isDone={task.isDone}
-                                color={task.color}
+                                id={task[0]}
+                                title={task[1]}
+                                description={task[2]}
+                                img={'/' + task[3]}
+                                difficulty={task[7]}
+                                isDone={task[4]}
+                                strikes={task[5]}
+                                color={task[9]}
                             />
                         )
                     })

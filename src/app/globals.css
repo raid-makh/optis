@@ -50,6 +50,60 @@ h1 {
   grid-gap: 1rem;
 }
 
+.task-auto-grid {
+  --auto-grid-min-size: 25rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
+  grid-gap: 1rem;
+}
+
+.project-auto-grid {
+  --auto-grid-min-size: 2rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
+  grid-gap: 1rem;
+}
+
+.DoneStep span {
+  text-decoration: line-through;
+}
+
+.steps-auto-grid {
+  --auto-grid-min-size: 185px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
+  grid-gap: 5px;
+}
+
+.prod-auto-grid {
+  --auto-grid-min-size: 280px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--auto-grid-min-size), 1fr));
+  grid-gap: 16px;
+}
+
+.nextjs-toast-errors-parent {
+  display: none;
+  opacity: 0;
+}
+nextjs-portal {
+  display: none;
+}
+
+.no-spinners::-webkit-inner-spin-button,
+.no-spinners::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinners {
+  -moz-appearance: textfield;
+}
+
 .text-border-md-white {
   text-shadow: -2px 0 white, 0 2px white, 2px 0 white, 0 -2px white;
 }
@@ -209,7 +263,6 @@ h1 {
 
 .active-navbg {
   height: 100vh;
-  overflow: hidden;
   z-index: 100;
 }
 
@@ -250,4 +303,8 @@ h1 {
 .nav :nth-child(6) {
   transition-delay: 0s;
   transition-duration: 0.5s;
+}
+
+.DoneStep>div div {
+  opacity: 0;
 }

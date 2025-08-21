@@ -4,7 +4,7 @@ input[type=checkbox] {
     visibility: hidden;
 }
 
-label {
+.toggleLabel {
     cursor: pointer;
     text-indent: -9999px;
     width: 200px;
@@ -16,7 +16,7 @@ label {
     border: #fff solid 5px;
 }
 
-label:after {
+.toggleLabel:after {
     content: '';
     position: absolute;
     top: 3px;
@@ -29,10 +29,10 @@ label:after {
     transition: 0.5s;
 }
 
-.done+.label:after {
+.done+.labelCheck:after {
     left: 103px;
 }
 
-label:active:after {
+.toggleLabel:active:after {
     width: 130px;
 }
